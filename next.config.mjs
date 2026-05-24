@@ -1,7 +1,10 @@
 /** @type {import('next').NextConfig} */
 const repoName = "mapatours-web";
 const isGithubPages = process.env.GITHUB_PAGES === "true";
-const basePath = isGithubPages ? `/${repoName}` : "";
+// Custom domains are served at the domain root; github.io project URLs need /repo-name.
+const basePath =
+  process.env.NEXT_PUBLIC_BASE_PATH ??
+  (isGithubPages ? `/${repoName}` : "");
 
 const nextConfig = {
   output: "export",
