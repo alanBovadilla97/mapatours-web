@@ -8,8 +8,9 @@ import {
   ZoomableGroup,
 } from "react-simple-maps";
 import { getStateName } from "./stateNames";
+import { withBasePath } from "@/lib/basePath";
 
-const MAP_URL = "/mexico-states.geojson";
+const MAP_URL = withBasePath("/mexico-states.geojson");
 
 const DEFAULT_FILL = "#e5e7eb";
 const HOVER_FILL = "#0d9488";

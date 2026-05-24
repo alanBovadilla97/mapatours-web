@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
+import { withBasePath } from "@/lib/basePath";
 
 const VIDEO_EXTENSIONS = [".mp4", ".webm", ".ogg", ".mov"];
 
@@ -49,6 +50,9 @@ const HeroMedia = ({
   const mediaClassName =
     "absolute inset-0 h-full w-full object-cover object-center";
 
+  const mediaSrc = withBasePath(src);
+  const mediaPoster = poster ? withBasePath(poster) : undefined;
+
   if (isVideo) {
     return (
       <video
@@ -59,17 +63,17 @@ const HeroMedia = ({
         loop
         playsInline
         preload="auto"
-        poster={poster}
+        poster={mediaPoster}
         aria-hidden
       >
-        <source src={src} />
+        <source src={mediaSrc} />
       </video>
     );
   }
 
   return (
     <Image
-      src={src}
+      src={mediaSrc}
       alt={alt}
       fill
       priority={priority}
