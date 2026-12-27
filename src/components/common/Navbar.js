@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { withBasePath } from "@/lib/basePath";
 
 const NAV_LINKS = [
   { href: "/", label: "Inicio" },
@@ -17,11 +19,11 @@ const Navbar = () => {
   const isHome = pathname === "/";
 
   const navClassName = isHome
-    ? "fixed w-full z-20 bg-black/10"
+    ? "fixed w-full z-20 bg-transparent"
     : "fixed w-full z-20 bg-white shadow-md";
-  const brandClassName = isHome
-    ? "font-semibold text-white"
-    : "font-semibold text-gray-900";
+  const wordmarkSrc = isHome
+    ? "/images/mapatours-wordmark-light@2x.png"
+    : "/images/mapatours-wordmark-dark@2x.png";
   const linkClassName = isHome
     ? "text-white/90 hover:text-white transition-colors"
     : "text-gray-700 hover:text-blue-600 transition-colors";
@@ -36,8 +38,18 @@ const Navbar = () => {
     <nav className={navClassName}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
-          <Link href="/" className={brandClassName}>
-            Mapatours
+          <Link
+            href="/"
+            className="inline-flex shrink-0 items-center transition-opacity hover:opacity-90"
+          >
+            <Image
+              src={withBasePath(wordmarkSrc)}
+              alt="Mapa Tours"
+              width={630}
+              height={72}
+              className="h-8 w-auto sm:h-9"
+              priority
+            />
           </Link>
           <div className="hidden space-x-8 md:flex">
             {NAV_LINKS.map(({ href, label }) => (

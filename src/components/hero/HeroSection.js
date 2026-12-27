@@ -8,7 +8,8 @@ const HeroSection = ({
   title,
   tagline,
   children,
-  overlayClassName = "bg-black/20",
+  overlayClassName =
+    "bg-gradient-to-t from-black/95 via-black/40 to-black/55",
 }) => {
   return (
     <section className="relative flex min-h-[100dvh] min-h-screen w-full items-center justify-center overflow-hidden">

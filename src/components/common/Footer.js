@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { withBasePath } from "@/lib/basePath";
 
 const SOCIAL_LINKS = [
   {
@@ -126,9 +128,15 @@ const Footer = () => {
         <div className="mt-10 flex flex-col items-center gap-2">
           <Link
             href="/"
-            className="text-lg font-semibold tracking-wide text-white transition-opacity hover:opacity-90"
+            className="inline-flex transition-opacity hover:opacity-90"
           >
-            Mapa Tours
+            <Image
+              src={withBasePath("/images/mapatours-wordmark-light@2x.png")}
+              alt="Mapa Tours"
+              width={630}
+              height={72}
+              className="h-9 w-auto"
+            />
           </Link>
           <p className="text-sm text-white/90">© {year} Mapa Tours</p>
         </div>
