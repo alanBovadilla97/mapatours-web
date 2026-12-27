@@ -1,5 +1,7 @@
 import Image from "next/image";
+import PageMain from "@/components/layout/PageMain";
 import MexicoMap from "@/components/service-area/MexicoMap";
+import { siteSectionGap } from "@/lib/siteLayout";
 
 export const metadata = {
   title: "Zona de servicio | MapaTours",
@@ -42,9 +44,9 @@ const AREAS_POPULARES = [
 
 export default function ZonaDeServicioPage() {
   return (
-    <main className="min-h-screen pt-20 pb-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-5xl mx-auto">
-        <header className="mb-10">
+    <PageMain>
+      <div className={siteSectionGap}>
+        <header>
           <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">
             Zona de servicio
           </h1>
@@ -55,7 +57,7 @@ export default function ZonaDeServicioPage() {
           </p>
         </header>
 
-        <section className="mb-16" aria-labelledby="mapa-mexico">
+        <section aria-labelledby="mapa-mexico">
           <h2 id="mapa-mexico" className="sr-only">
             Mapa de cobertura en México
           </h2>
@@ -63,7 +65,7 @@ export default function ZonaDeServicioPage() {
         </section>
 
         <section
-          className="border-t border-gray-200 dark:border-gray-700 pt-12"
+          className="border-t border-gray-200 pt-12 md:pt-16 dark:border-gray-700"
           aria-labelledby="areas-populares"
         >
           <h2
@@ -97,6 +99,6 @@ export default function ZonaDeServicioPage() {
           </div>
         </section>
       </div>
-    </main>
+    </PageMain>
   );
 }

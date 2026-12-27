@@ -76,7 +76,7 @@ export default function MexicoMap() {
 
   if (loading) {
     return (
-      <div className="relative w-full max-w-4xl mx-auto">
+      <div className="relative mx-auto w-full">
         <div className="w-full overflow-hidden aspect-[4/3] flex items-center justify-center">
           <p className="text-gray-500 dark:text-gray-400">Cargando mapa…</p>
         </div>
@@ -86,7 +86,7 @@ export default function MexicoMap() {
 
   if (error) {
     return (
-      <div className="relative w-full max-w-4xl mx-auto">
+      <div className="relative mx-auto w-full">
         <div className="w-full overflow-hidden aspect-[4/3] flex items-center justify-center p-6">
           <p className="text-red-600 dark:text-red-400 text-center">
             No se pudo cargar el mapa. {error}
@@ -97,7 +97,7 @@ export default function MexicoMap() {
   }
 
   return (
-    <div className="relative w-full max-w-4xl mx-auto">
+    <div className="relative mx-auto w-full">
       <div
         className="w-full overflow-hidden"
         onMouseMove={handleMouseMove}

@@ -1,4 +1,8 @@
 import HeroMedia from "./HeroMedia";
+import { siteContentMax, siteGutterX } from "@/lib/siteLayout";
+
+export const HERO_MEDIA_OVERLAY_CLASS =
+  "bg-gradient-to-t from-black/95 via-black/40 to-black/55";
 
 const HeroSection = ({
   mediaSrc,
@@ -8,8 +12,7 @@ const HeroSection = ({
   title,
   tagline,
   children,
-  overlayClassName =
-    "bg-gradient-to-t from-black/95 via-black/40 to-black/55",
+  overlayClassName = HERO_MEDIA_OVERLAY_CLASS,
 }) => {
   return (
     <section className="relative flex min-h-[100dvh] min-h-screen w-full items-center justify-center overflow-hidden">
@@ -22,7 +25,9 @@ const HeroSection = ({
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-5xl px-4 py-24 text-center sm:px-6 lg:px-8">
+      <div
+        className={`relative z-10 w-full text-center ${siteContentMax} ${siteGutterX} py-24 md:py-32 xl:py-40`}
+      >
         {eyebrow && (
           <p className="text-xs font-medium uppercase tracking-[0.35em] text-white/90 sm:text-sm">
             {eyebrow}
