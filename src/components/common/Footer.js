@@ -23,8 +23,8 @@ const LEGAL_LINKS = [
 
 const ADDRESS_LINES = [
   "C. Independencia 210B",
-  "La Quinta Catalina",
-  "45410 Tonalá, Jalisco",
+  "Barrio Nuevo",
+  "45402 Tonalá, Jalisco",
 ];
 
 const MAPS_URL = "https://maps.app.goo.gl/VyhTgPyk2acwd8NV9";
