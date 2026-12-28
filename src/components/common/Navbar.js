@@ -40,7 +40,7 @@ const Navbar = () => {
                 alt="Mapa Tours"
                 width={630}
                 height={72}
-                className="h-6 w-auto object-contain object-left sm:h-9"
+                className="h-6 w-auto object-contain object-left sm:h-7 md:h-9"
                 priority
               />
             </Link>

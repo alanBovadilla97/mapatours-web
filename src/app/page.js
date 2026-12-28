@@ -6,6 +6,7 @@ const HERO = {
   mediaPoster: undefined,
   eyebrow: "Agencia de viajes",
   title: "Mapa Tours",
+  titleLogoSrc: "/images/mapatours-wordmark-light@2x.png",
   tagline: "Transporte grupal confiable en toda la República Mexicana",
 };
 
@@ -17,6 +18,7 @@ const Home = () => {
       mediaPoster={HERO.mediaPoster}
       eyebrow={HERO.eyebrow}
       title={HERO.title}
+      titleLogoSrc={HERO.titleLogoSrc}
       tagline={HERO.tagline}
     />
   );
